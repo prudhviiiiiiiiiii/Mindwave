@@ -1,0 +1,867 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MindWave — Emotional Intelligence in Conversation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Sora:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0a0d14;
+      --bg2: #111520;
+      --bg3: #181e2e;
+      --border: rgba(255,255,255,0.07);
+      --accent: #7c6ff7;
+      --accent2: #5de0c8;
+      --text: #e8eaf0;
+      --muted: #7a80a0;
+      --danger: #f76f6f;
+      --radius: 16px;
+      --font-display: 'Sora', sans-serif;
+      --font-body: 'Inter', sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-body);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ── LANDING ── */
+    #landing {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      text-align: center;
+      padding: 2rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    #landing::before {
+      content: '';
+      position: absolute;
+      width: 600px; height: 600px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(124,111,247,0.15) 0%, transparent 70%);
+      top: 50%; left: 50%;
+      transform: translate(-50%, -55%);
+      pointer-events: none;
+    }
+
+    .logo-icon {
+      width: 72px; height: 72px;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      border-radius: 20px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 2rem;
+      margin: 0 auto 1.5rem;
+      box-shadow: 0 0 40px rgba(124,111,247,0.4);
+      animation: pulse 3s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { box-shadow: 0 0 40px rgba(124,111,247,0.4); }
+      50% { box-shadow: 0 0 70px rgba(124,111,247,0.7); }
+    }
+
+    .landing-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.5rem, 6vw, 4.5rem);
+      font-weight: 700;
+      background: linear-gradient(135deg, #fff 30%, var(--accent2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      line-height: 1.1;
+      margin-bottom: 1rem;
+    }
+
+    .landing-sub {
+      font-size: 1.15rem;
+      color: var(--muted);
+      max-width: 480px;
+      line-height: 1.6;
+      margin-bottom: 2.5rem;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), #5a53d4);
+      color: #fff;
+      border: none;
+      padding: 0.85rem 2.2rem;
+      border-radius: 50px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: var(--font-body);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 30px rgba(124,111,247,0.5);
+    }
+
+    .features {
+      display: flex;
+      gap: 1.5rem;
+      margin-top: 4rem;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .feature-card {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      max-width: 220px;
+      text-align: left;
+    }
+
+    .feature-card .icon { font-size: 1.6rem; margin-bottom: 0.75rem; }
+    .feature-card h3 { font-size: 0.95rem; font-weight: 600; margin-bottom: 0.4rem; }
+    .feature-card p { font-size: 0.82rem; color: var(--muted); line-height: 1.5; }
+
+    /* ── APP SHELL ── */
+    #app { display: none; height: 100vh; flex-direction: row; }
+
+    /* ── SIDEBAR ── */
+    .sidebar {
+      width: 260px;
+      background: var(--bg2);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      padding: 1.25rem;
+      gap: 0.5rem;
+      flex-shrink: 0;
+    }
+
+    .sidebar-logo {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.5rem 0 1rem;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 0.5rem;
+    }
+
+    .sidebar-logo .logo-mini {
+      width: 32px; height: 32px;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1rem;
+    }
+
+    .sidebar-logo span {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1.1rem;
+    }
+
+    .btn-new-chat {
+      background: rgba(124,111,247,0.12);
+      border: 1px solid rgba(124,111,247,0.3);
+      color: var(--accent);
+      padding: 0.65rem 1rem;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: var(--font-body);
+      transition: background 0.2s;
+      display: flex; align-items: center; gap: 0.5rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .btn-new-chat:hover { background: rgba(124,111,247,0.22); }
+
+    .conv-list { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 0.25rem; }
+
+    .conv-item {
+      padding: 0.65rem 0.75rem;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      color: var(--muted);
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+
+    .conv-item:hover { background: var(--bg3); color: var(--text); }
+    .conv-item.active { background: var(--bg3); color: var(--text); }
+
+    .sidebar-bottom {
+      border-top: 1px solid var(--border);
+      padding-top: 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .lang-label { font-size: 0.75rem; color: var(--muted); font-weight: 500; margin-bottom: 0.25rem; }
+
+    .lang-select {
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 0.55rem 0.8rem;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-family: var(--font-body);
+      width: 100%;
+      cursor: pointer;
+    }
+
+    .lang-select:focus { outline: none; border-color: var(--accent); }
+
+    .btn-feedback {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 0.55rem 1rem;
+      border-radius: 8px;
+      font-size: 0.83rem;
+      cursor: pointer;
+      font-family: var(--font-body);
+      transition: border-color 0.2s, color 0.2s;
+    }
+
+    .btn-feedback:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* ── CHAT AREA ── */
+    .chat-area {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .chat-header {
+      padding: 1.1rem 1.5rem;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .chat-header-title {
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 1rem;
+    }
+
+    .status-dot {
+      display: flex; align-items: center; gap: 0.4rem;
+      font-size: 0.78rem; color: var(--accent2);
+    }
+
+    .status-dot::before {
+      content: '';
+      width: 7px; height: 7px;
+      background: var(--accent2);
+      border-radius: 50%;
+      animation: blink 2s ease-in-out infinite;
+    }
+
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.3; }
+    }
+
+    .messages {
+      flex: 1;
+      overflow-y: auto;
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+      scroll-behavior: smooth;
+    }
+
+    .messages::-webkit-scrollbar { width: 5px; }
+    .messages::-webkit-scrollbar-track { background: transparent; }
+    .messages::-webkit-scrollbar-thumb { background: var(--border); border-radius: 99px; }
+
+    .msg { display: flex; gap: 0.75rem; align-items: flex-start; max-width: 780px; }
+    .msg.user { flex-direction: row-reverse; margin-left: auto; }
+
+    .avatar {
+      width: 34px; height: 34px; border-radius: 10px;
+      flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.85rem; font-weight: 600;
+    }
+
+    .avatar.bot {
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+    }
+
+    .avatar.user-av {
+      background: var(--bg3);
+      border: 1px solid var(--border);
+    }
+
+    .bubble {
+      padding: 0.85rem 1.1rem;
+      border-radius: 14px;
+      font-size: 0.92rem;
+      line-height: 1.65;
+      max-width: 640px;
+    }
+
+    .msg.bot .bubble {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-top-left-radius: 4px;
+    }
+
+    .msg.user .bubble {
+      background: linear-gradient(135deg, var(--accent), #5a53d4);
+      color: #fff;
+      border-top-right-radius: 4px;
+    }
+
+    .typing-indicator {
+      display: flex; align-items: center; gap: 5px;
+      padding: 0.85rem 1.1rem;
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      border-top-left-radius: 4px;
+    }
+
+    .typing-dot {
+      width: 7px; height: 7px; border-radius: 50%;
+      background: var(--muted);
+      animation: typingBounce 1.2s ease-in-out infinite;
+    }
+
+    .typing-dot:nth-child(2) { animation-delay: 0.2s; }
+    .typing-dot:nth-child(3) { animation-delay: 0.4s; }
+
+    @keyframes typingBounce {
+      0%, 80%, 100% { transform: translateY(0); opacity: 0.5; }
+      40% { transform: translateY(-6px); opacity: 1; }
+    }
+
+    .input-bar {
+      padding: 1rem 1.25rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      gap: 0.75rem;
+      align-items: flex-end;
+    }
+
+    .input-wrap {
+      flex: 1;
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      transition: border-color 0.2s;
+    }
+
+    .input-wrap:focus-within { border-color: var(--accent); }
+
+    #msgInput {
+      flex: 1;
+      background: transparent;
+      border: none;
+      outline: none;
+      padding: 0.85rem 1rem;
+      color: var(--text);
+      font-size: 0.93rem;
+      font-family: var(--font-body);
+      resize: none;
+      max-height: 120px;
+      line-height: 1.5;
+    }
+
+    #msgInput::placeholder { color: var(--muted); }
+
+    .btn-send {
+      background: linear-gradient(135deg, var(--accent), #5a53d4);
+      border: none;
+      color: #fff;
+      width: 44px; height: 44px;
+      border-radius: 10px;
+      cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+
+    .btn-send:hover { transform: translateY(-1px); box-shadow: 0 4px 16px rgba(124,111,247,0.5); }
+    .btn-send:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+
+    /* ── WELCOME STATE ── */
+    .welcome-state {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      color: var(--muted);
+      text-align: center;
+      padding: 2rem;
+    }
+
+    .welcome-state .icon { font-size: 3rem; }
+    .welcome-state h2 { font-family: var(--font-display); font-size: 1.4rem; color: var(--text); }
+    .welcome-state p { font-size: 0.9rem; max-width: 360px; line-height: 1.6; }
+
+    .suggestion-pills {
+      display: flex; flex-wrap: wrap; gap: 0.5rem;
+      justify-content: center;
+      margin-top: 0.5rem;
+    }
+
+    .pill {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: 50px;
+      padding: 0.5rem 1rem;
+      font-size: 0.82rem;
+      color: var(--muted);
+      cursor: pointer;
+      transition: border-color 0.2s, color 0.2s;
+    }
+
+    .pill:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* ── MODAL ── */
+    .modal-overlay {
+      display: none;
+      position: fixed; inset: 0;
+      background: rgba(0,0,0,0.6);
+      backdrop-filter: blur(4px);
+      z-index: 100;
+      align-items: center; justify-content: center;
+    }
+
+    .modal-overlay.open { display: flex; }
+
+    .modal {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 2rem;
+      width: 90%;
+      max-width: 440px;
+    }
+
+    .modal h2 { font-family: var(--font-display); margin-bottom: 1.25rem; }
+
+    .feedback-stars { display: flex; gap: 0.5rem; margin-bottom: 1.25rem; }
+
+    .star {
+      font-size: 1.8rem;
+      cursor: pointer;
+      filter: grayscale(1);
+      transition: filter 0.15s, transform 0.15s;
+    }
+
+    .star.active { filter: none; transform: scale(1.15); }
+
+    .modal textarea {
+      width: 100%;
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      color: var(--text);
+      padding: 0.8rem 1rem;
+      font-size: 0.88rem;
+      font-family: var(--font-body);
+      resize: vertical;
+      min-height: 90px;
+      margin-bottom: 1.25rem;
+      outline: none;
+    }
+
+    .modal textarea:focus { border-color: var(--accent); }
+
+    .modal-actions { display: flex; gap: 0.75rem; justify-content: flex-end; }
+
+    .btn-ghost {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 0.6rem 1.2rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-family: var(--font-body);
+      font-size: 0.88rem;
+    }
+
+    .btn-submit-feedback {
+      background: linear-gradient(135deg, var(--accent), #5a53d4);
+      border: none;
+      color: #fff;
+      padding: 0.6rem 1.4rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-family: var(--font-body);
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    /* ── TOAST ── */
+    .toast {
+      position: fixed;
+      bottom: 2rem; right: 2rem;
+      background: var(--bg2);
+      border: 1px solid var(--accent);
+      color: var(--text);
+      padding: 0.8rem 1.25rem;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 0.3s, transform 0.3s;
+      z-index: 200;
+    }
+
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 640px) {
+      .sidebar { display: none; }
+      #app { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- LANDING PAGE -->
+<div id="landing">
+  <div class="logo-icon">🧠</div>
+  <h1 class="landing-title">MindWave</h1>
+  <p class="landing-sub">Experience the next generation of emotional intelligence in conversation. You are not alone.</p>
+  <button class="btn-primary" onclick="enterApp()">Get Started</button>
+
+  <div class="features">
+    <div class="feature-card">
+      <div class="icon">💬</div>
+      <h3>Empathetic Listening</h3>
+      <p>AI trained to recognize emotional distress and respond with genuine warmth and care.</p>
+    </div>
+    <div class="feature-card">
+      <div class="icon">🌍</div>
+      <h3>Multilingual Support</h3>
+      <p>Communicate in 8 languages including English, Spanish, French, Hindi, Japanese and more.</p>
+    </div>
+    <div class="feature-card">
+      <div class="icon">🔒</div>
+      <h3>Safe Space</h3>
+      <p>Your conversations are private. Share freely without judgment in a secure environment.</p>
+    </div>
+    <div class="feature-card">
+      <div class="icon">🆘</div>
+      <h3>Crisis-Aware</h3>
+      <p>Detects sensitive topics and responds with appropriate support, never leaving you alone.</p>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN APP -->
+<div id="app">
+  <!-- Sidebar -->
+  <div class="sidebar">
+    <div class="sidebar-logo">
+      <div class="logo-mini">🧠</div>
+      <span>MindWave</span>
+    </div>
+    <button class="btn-new-chat" onclick="newChat()">
+      <span>+</span> New Chat
+    </button>
+    <div class="conv-list" id="convList"></div>
+    <div class="sidebar-bottom">
+      <div class="lang-label">Language</div>
+      <select class="lang-select" id="langSelect" onchange="changeLanguage(this.value)">
+        <option value="en">🇬🇧 English</option>
+        <option value="es">🇪🇸 Spanish</option>
+        <option value="fr">🇫🇷 French</option>
+        <option value="de">🇩🇪 German</option>
+        <option value="it">🇮🇹 Italian</option>
+        <option value="ja">🇯🇵 Japanese</option>
+        <option value="zh">🇨🇳 Chinese</option>
+        <option value="hi">🇮🇳 Hindi</option>
+      </select>
+      <button class="btn-feedback" onclick="openFeedback()">📝 Send Feedback</button>
+    </div>
+  </div>
+
+  <!-- Chat Area -->
+  <div class="chat-area">
+    <div class="chat-header">
+      <span class="chat-header-title" id="chatTitle">MindWave</span>
+      <span class="status-dot">Online</span>
+    </div>
+
+    <!-- Welcome State -->
+    <div class="welcome-state" id="welcomeState">
+      <div class="icon">💙</div>
+      <h2>How are you feeling today?</h2>
+      <p>I'm here to listen, support, and talk through whatever is on your mind. There's no judgment here.</p>
+      <div class="suggestion-pills">
+        <span class="pill" onclick="sendSuggestion(this)">I'm feeling anxious</span>
+        <span class="pill" onclick="sendSuggestion(this)">I need someone to talk to</span>
+        <span class="pill" onclick="sendSuggestion(this)">I'm going through a tough time</span>
+        <span class="pill" onclick="sendSuggestion(this)">I'm feeling overwhelmed</span>
+      </div>
+    </div>
+
+    <!-- Messages -->
+    <div class="messages" id="messages" style="display:none;"></div>
+
+    <!-- Input -->
+    <div class="input-bar">
+      <div class="input-wrap">
+        <textarea id="msgInput" rows="1" placeholder="Type your message..." onkeydown="handleKey(event)" oninput="autoResize(this)"></textarea>
+      </div>
+      <button class="btn-send" id="sendBtn" onclick="sendMessage()">➤</button>
+    </div>
+  </div>
+</div>
+
+<!-- Feedback Modal -->
+<div class="modal-overlay" id="feedbackModal">
+  <div class="modal">
+    <h2>How was your experience?</h2>
+    <div class="feedback-stars" id="starsRow">
+      <span class="star" onclick="rateStar(1)">⭐</span>
+      <span class="star" onclick="rateStar(2)">⭐</span>
+      <span class="star" onclick="rateStar(3)">⭐</span>
+      <span class="star" onclick="rateStar(4)">⭐</span>
+      <span class="star" onclick="rateStar(5)">⭐</span>
+    </div>
+    <textarea id="feedbackComment" placeholder="Additional comments (optional)..."></textarea>
+    <div class="modal-actions">
+      <button class="btn-ghost" onclick="closeFeedback()">Cancel</button>
+      <button class="btn-submit-feedback" onclick="submitFeedback()">Submit Feedback</button>
+    </div>
+  </div>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<script>
+  const API_BASE = "http://127.0.0.1:5000";
+
+  let currentChatId = null;
+  let feedbackRating = 0;
+  let conversations = [];
+  let isTyping = false;
+
+  function enterApp() {
+    document.getElementById("landing").style.display = "none";
+    document.getElementById("app").style.display = "flex";
+    newChat();
+  }
+
+  async function newChat() {
+    try {
+      const res = await fetch(`${API_BASE}/api/chat/new`, { method: "POST" });
+      const data = await res.json();
+      currentChatId = data.id;
+
+      const conv = { id: data.id, title: "New Conversation", time: Date.now() };
+      conversations.unshift(conv);
+      renderConvList();
+      setActiveConv(data.id);
+
+      document.getElementById("messages").innerHTML = "";
+      document.getElementById("messages").style.display = "none";
+      document.getElementById("welcomeState").style.display = "flex";
+      document.getElementById("chatTitle").textContent = "MindWave";
+    } catch {
+      showToast("Could not connect to backend. Start the Flask server first.", true);
+    }
+  }
+
+  function renderConvList() {
+    const list = document.getElementById("convList");
+    list.innerHTML = conversations.map(c =>
+      `<div class="conv-item" id="conv-${c.id}" onclick="setActiveConv('${c.id}')">${c.title}</div>`
+    ).join("");
+  }
+
+  function setActiveConv(id) {
+    document.querySelectorAll(".conv-item").forEach(el => el.classList.remove("active"));
+    const el = document.getElementById(`conv-${id}`);
+    if (el) el.classList.add("active");
+    currentChatId = id;
+  }
+
+  function handleKey(e) {
+    if (e.key === "Enter" && !e.shiftKey) {
+      e.preventDefault();
+      sendMessage();
+    }
+  }
+
+  function autoResize(el) {
+    el.style.height = "auto";
+    el.style.height = Math.min(el.scrollHeight, 120) + "px";
+  }
+
+  function sendSuggestion(el) {
+    document.getElementById("msgInput").value = el.textContent;
+    sendMessage();
+  }
+
+  async function sendMessage() {
+    const input = document.getElementById("msgInput");
+    const text = input.value.trim();
+    if (!text || isTyping || !currentChatId) return;
+
+    input.value = "";
+    input.style.height = "auto";
+    isTyping = true;
+    document.getElementById("sendBtn").disabled = true;
+
+    // Show messages area, hide welcome
+    document.getElementById("welcomeState").style.display = "none";
+    document.getElementById("messages").style.display = "flex";
+
+    appendMsg("user", text);
+
+    // Update conversation title
+    const conv = conversations.find(c => c.id === currentChatId);
+    if (conv && conv.title === "New Conversation") {
+      conv.title = text.slice(0, 32) + (text.length > 32 ? "…" : "");
+      renderConvList();
+      setActiveConv(currentChatId);
+    }
+
+    const typingEl = appendTyping();
+
+    try {
+      const res = await fetch(`${API_BASE}/api/chat/message`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ chatId: currentChatId, message: text }),
+      });
+      const data = await res.json();
+      typingEl.remove();
+      appendMsg("bot", data.response || data.error || "Sorry, something went wrong.");
+    } catch {
+      typingEl.remove();
+      appendMsg("bot", "⚠️ Could not reach the server. Please make sure the backend is running.");
+    }
+
+    isTyping = false;
+    document.getElementById("sendBtn").disabled = false;
+    input.focus();
+  }
+
+  function appendMsg(role, text) {
+    const msgs = document.getElementById("messages");
+    const div = document.createElement("div");
+    div.className = `msg ${role}`;
+
+    const avatar = document.createElement("div");
+    avatar.className = `avatar ${role === "bot" ? "bot" : "user-av"}`;
+    avatar.textContent = role === "bot" ? "🧠" : "You";
+
+    const bubble = document.createElement("div");
+    bubble.className = "bubble";
+    bubble.textContent = text;
+
+    div.appendChild(avatar);
+    div.appendChild(bubble);
+    msgs.appendChild(div);
+    msgs.scrollTop = msgs.scrollHeight;
+    return div;
+  }
+
+  function appendTyping() {
+    const msgs = document.getElementById("messages");
+    const div = document.createElement("div");
+    div.className = "msg bot";
+
+    const avatar = document.createElement("div");
+    avatar.className = "avatar bot";
+    avatar.textContent = "🧠";
+
+    const indicator = document.createElement("div");
+    indicator.className = "typing-indicator";
+    indicator.innerHTML = `<div class="typing-dot"></div><div class="typing-dot"></div><div class="typing-dot"></div>`;
+
+    div.appendChild(avatar);
+    div.appendChild(indicator);
+    msgs.appendChild(div);
+    msgs.scrollTop = msgs.scrollHeight;
+    return div;
+  }
+
+  async function changeLanguage(lang) {
+    try {
+      await fetch(`${API_BASE}/api/chat/language`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ language: lang }),
+      });
+      showToast("Language updated successfully.");
+    } catch {
+      showToast("Failed to update language.", true);
+    }
+  }
+
+  function openFeedback() {
+    document.getElementById("feedbackModal").classList.add("open");
+  }
+
+  function closeFeedback() {
+    document.getElementById("feedbackModal").classList.remove("open");
+    feedbackRating = 0;
+    document.querySelectorAll(".star").forEach(s => s.classList.remove("active"));
+    document.getElementById("feedbackComment").value = "";
+  }
+
+  function rateStar(n) {
+    feedbackRating = n;
+    document.querySelectorAll(".star").forEach((s, i) => {
+      s.classList.toggle("active", i < n);
+    });
+  }
+
+  async function submitFeedback() {
+    const comment = document.getElementById("feedbackComment").value;
+    try {
+      await fetch(`${API_BASE}/api/chat/feedback`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ rating: feedbackRating, comment }),
+      });
+    } catch {}
+    closeFeedback();
+    showToast("Feedback received. Thank you!");
+  }
+
+  function showToast(msg, isError = false) {
+    const toast = document.getElementById("toast");
+    toast.textContent = msg;
+    toast.style.borderColor = isError ? "var(--danger)" : "var(--accent)";
+    toast.classList.add("show");
+    setTimeout(() => toast.classList.remove("show"), 3500);
+  }
+</script>
+</body>
+</html>
